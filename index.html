@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pós-Graduação em Violão Popular — FETES / Polo Alpha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-950:#020617;
+  --blue-900:#0a1628;
+  --blue-800:#0c1b32;
+  --blue-700:#112240;
+  --blue-600:#162b4e;
+  --blue-500:#1d3a62;
+  --blue-400:#2a5298;
+  --blue-300:#4a7dc9;
+  --blue-200:#7ea8e6;
+  --blue-100:#b5d0f5;
+  --blue-50:#e0ecff;
+  --accent:#1e88e5;
+  --accent-light:#42a5f5;
+  --accent-glow:rgba(30,136,229,0.25);
+  --gold:#d4a017;
+  --gold-light:#e8c96b;
+  --white:#ffffff;
+  --off-white:#f0f4f8;
+  --gray-100:#e2e8f0;
+  --gray-200:#cbd5e1;
+  --gray-300:#94a3b8;
+  --gray-400:#64748b;
+  --gray-500:#475569;
+  --text-dark:#0f172a;
+  --text-body:#1e293b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--text-body);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+
+/* ========== HERO ========== */
+.hero{position:relative;min-height:100vh;background:var(--blue-950);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4rem 2rem}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(30,136,229,0.15) 0%,transparent 60%),radial-gradient(ellipse at 70% 80%,rgba(42,82,152,0.2) 0%,transparent 50%);z-index:1}
+.hero-violao-graphic{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:380px;height:90%;opacity:0.08;z-index:0}
+.hero-violao-graphic .strings{position:absolute;left:0;top:0;bottom:0;width:100%;display:flex;justify-content:space-between}
+.hero-violao-graphic .string{width:2px;height:100%;background:var(--blue-200);border-radius:1px}
+.hero-violao-graphic .string:nth-child(1){background:var(--blue-100)}
+.hero-violao-graphic .string:nth-child(2){background:var(--blue-200)}
+.hero-violao-graphic .string:nth-child(3){background:var(--blue-300)}
+.hero-violao-graphic .string:nth-child(4){background:var(--blue-400)}
+.hero-violao-graphic .string:nth-child(5){background:var(--blue-300)}
+.hero-violao-graphic .string:nth-child(6){background:var(--blue-200)}
+.hero-violao-graphic .frets{position:absolute;left:0;right:0;top:0;height:100%;display:flex;flex-direction:column;justify-content:space-evenly}
+.hero-violao-graphic .fret{width:100%;height:1px;background:var(--blue-300);opacity:0.3}
+.hero-violao-graphic .nut{position:absolute;left:0;top:0;width:8px;height:100%;background:var(--blue-200);border-radius:0 4px 4px 0;opacity:0.2}
+.hero-violao-graphic .dots{position:absolute;left:50%;transform:translateX(-50%);top:0;height:100%;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;gap:2.5rem}
+.hero-violao-graphic .dot{width:14px;height:14px;border-radius:50%;background:var(--blue-200);opacity:0.15}
+.hero-violao-graphic .dot.double{width:30px;display:flex;justify-content:space-between}
+.hero-violao-graphic .dot.double span{width:12px;height:12px;border-radius:50%;background:var(--blue-200);opacity:1;display:block}
+.hero-waves{position:absolute;right:0;bottom:0;width:55%;height:40%;opacity:0.06;z-index:0}
+.hero-waves svg{width:100%;height:100%}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px}
+.hero-label{display:inline-flex;align-items:center;gap:0.6rem;font-family:'Space Grotesk',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-light);margin-bottom:2rem;padding:0.6rem 1.4rem;border:1px solid rgba(30,136,229,0.35);border-radius:100px;background:rgba(30,136,229,0.08);backdrop-filter:blur(8px)}
+.hero-label .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-light);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6.5vw,5.5rem);font-weight:700;color:var(--white);line-height:1.05;margin-bottom:1.5rem}
+.hero h1 span{display:block;color:var(--accent-light);font-style:italic;font-weight:400;font-size:0.55em;letter-spacing:0.02em;margin-top:0.3rem}
+.hero-subtitle{font-size:clamp(1.05rem,2.2vw,1.4rem);color:var(--blue-100);font-weight:300;max-width:650px;margin:0 auto 2.5rem;line-height:1.65}
+.hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:0.7rem;margin-bottom:2.5rem}
+.hero-tag{font-family:'Space Grotesk',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue-200);padding:0.4rem 1rem;border:1px solid rgba(123,168,230,0.25);border-radius:100px;background:rgba(255,255,255,0.03)}
+.hero-genres{font-size:0.92rem;color:var(--blue-200);opacity:0.8;margin-bottom:3rem;letter-spacing:0.02em}
+.hero-genres strong{color:var(--gold-light);font-weight:500}
+.hero-cta{display:inline-flex;align-items:center;gap:0.7rem;font-family:'Space Grotesk',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.06em;color:var(--white);text-decoration:none;padding:1.15rem 2.8rem;background:var(--accent);border-radius:100px;transition:all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);box-shadow:0 0 30px var(--accent-glow),0 4px 20px rgba(0,0,0,0.3);position:relative;overflow:hidden}
+.hero-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2) 0%,transparent 50%);opacity:0;transition:opacity 0.35s}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(30,136,229,0.35),0 8px 30px rgba(0,0,0,0.35);background:#1976d2}
+.hero-cta:hover::before{opacity:1}
+.hero-cta svg{width:18px;height:18px}
+
+/* ========== INFO BAR ========== */
+.info-bar{background:var(--blue-900);border-top:1px solid rgba(123,168,230,0.08);border-bottom:1px solid rgba(123,168,230,0.08);padding:1rem 2rem}
+.info-bar-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2rem 3rem}
+.info-item{display:flex;align-items:center;gap:0.6rem;font-size:0.85rem;color:var(--blue-200);font-weight:500}
+.info-item .icon{width:20px;height:20px;color:var(--accent-light);display:flex;align-items:center;justify-content:center}
+.info-item .icon svg{width:18px;height:18px}
+.info-divider{width:1px;height:24px;background:rgba(123,168,230,0.15)}
+
+/* ========== SECTIONS ========== */
+.section{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+.section-heading{text-align:center;margin-bottom:3.5rem}
+.section-heading h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--text-dark);line-height:1.15;margin-bottom:0.8rem}
+.section-heading p{font-size:1.05rem;color:var(--gray-400);max-width:600px;margin:0 auto;line-height:1.6}
+.section-accent{width:50px;height:3px;background:var(--accent);border-radius:2px;margin:0.8rem auto 0}
+.section-blue{background:var(--blue-950);position:relative;overflow:hidden}
+.section-blue .section{max-width:1200px}
+.section-blue .section-heading h2{color:var(--white)}
+.section-blue .section-heading p{color:var(--blue-200)}
+.section-blue .section-accent{background:var(--accent-light)}
+.section-blue::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(30,136,229,0.08) 0%,transparent 50%);pointer-events:none}
+
+/* ========== DESENVOLVER CARDS ========== */
+.dev-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.dev-card{background:var(--white);border:1px solid var(--gray-100);border-radius:16px;padding:2.2rem 1.8rem;text-align:center;transition:all 0.35s ease;position:relative;overflow:hidden}
+.dev-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent);border-radius:0 0 16px 16px;transform:scaleX(0);transition:transform 0.35s ease}
+.dev-card:hover{border-color:var(--blue-200);box-shadow:0 12px 40px rgba(13,36,66,0.1);transform:translateY(-5px)}
+.dev-card:hover::before{transform:scaleX(1)}
+.dev-card-icon{width:56px;height:56px;margin:0 auto 1.2rem;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--blue-50);color:var(--accent);font-size:1.6rem}
+.dev-card h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--text-dark);margin-bottom:0.6rem}
+.dev-card p{font-size:0.88rem;color:var(--gray-400);line-height:1.55}
+.dev-card-note{text-align:center;margin-top:2rem;font-size:0.9rem;color:var(--gray-400);max-width:700px;margin-left:auto;margin-right:auto;line-height:1.6}
+.dev-card-note a{color:var(--accent);text-decoration:none;font-weight:600}
+.dev-card-note a:hover{text-decoration:underline}
+
+/* ========== GENRES STRIP ========== */
+.genres-strip{background:var(--blue-900);padding:2.5rem 2rem;position:relative;overflow:hidden}
+.genres-strip::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(30,136,229,0.03) 40px,rgba(30,136,229,0.03) 41px);pointer-events:none}
+.genres-strip-inner{max-width:1200px;margin:0 auto;text-align:center}
+.genres-strip h2{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:700;color:var(--white);margin-bottom:1.5rem}
+.genres-list{display:flex;flex-wrap:wrap;justify-content:center;gap:0.7rem;margin-bottom:1.5rem}
+.genre-tag{font-family:'Space Grotesk',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--blue-100);padding:0.5rem 1.2rem;border:1px solid rgba(123,168,230,0.2);border-radius:100px;background:rgba(255,255,255,0.03);transition:all 0.3s ease;cursor:default}
+.genre-tag:hover{background:var(--accent);border-color:var(--accent);color:var(--white);transform:translateY(-2px)}
+.genres-strip p{color:var(--blue-200);font-size:0.95rem;margin-bottom:0.8rem;opacity:0.85}
+.genres-strip .sub{color:var(--blue-300);font-size:0.88rem;opacity:0.7}
+
+/* ========== POR QUE FAZER ========== */
+.why-content{display:flex;flex-direction:column;gap:3rem;max-width:1000px;margin:0 auto}
+.why-main{text-align:center}
+.why-main h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:700;color:var(--text-dark);line-height:1.2;margin-bottom:1rem}
+.why-main h2 em{color:var(--accent);font-style:italic}
+.why-main p{font-size:1rem;color:var(--gray-400);max-width:600px;margin:0 auto;line-height:1.6}
+.why-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.why-item{display:flex;align-items:flex-start;gap:0.9rem;padding:1.1rem 1.3rem;background:var(--blue-50);border:1px solid var(--blue-100);border-radius:12px;transition:all 0.3s ease}
+.why-item:hover{background:var(--white);border-color:var(--accent);box-shadow:0 4px 15px rgba(30,136,229,0.1);transform:translateY(-2px)}
+.why-check{width:22px;height:22px;flex-shrink:0;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.75rem;font-weight:700;margin-top:0.15rem}
+.why-item span{font-size:0.92rem;color:var(--text-body);font-weight:500}
+.why-closing{text-align:center;margin-top:0.5rem;padding:1.5rem;border-radius:12px;background:var(--blue-50);border:1px solid var(--blue-100)}
+.why-closing p{font-size:1rem;color:var(--text-body);font-weight:500;max-width:600px;margin:0 auto;line-height:1.6}
+
+/* ========== ESTRUTURA NUMERADA ========== */
+.estrutura-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem}
+.estrutura-item{text-align:center;padding:1.8rem 1.2rem;background:var(--white);border:1px solid var(--gray-100);border-radius:14px;transition:all 0.3s ease}
+.estrutura-item:hover{border-color:var(--accent);box-shadow:0 8px 30px rgba(30,136,229,0.12);transform:translateY(-3px)}
+.estrutura-num{width:46px;height:46px;border-radius:50%;background:var(--blue-50);color:var(--accent);font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.estrutura-item h4{font-size:1rem;font-weight:600;color:var(--text-dark);margin-bottom:0.4rem}
+.estrutura-item p{font-size:0.8rem;color:var(--gray-400);line-height:1.45}
+.estrutura-footer{text-align:center;margin-top:2.5rem;font-size:0.9rem;color:var(--gray-400);max-width:700px;margin-left:auto;margin-right:auto;line-height:1.6}
+.estrutura-footer strong{color:var(--accent);font-weight:600}
+
+/* ========== CORPO DOCENTE ========== */
+.prof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.prof-card{background:var(--white);border:1px solid var(--gray-100);border-radius:16px;padding:2rem 1.6rem;text-align:center;transition:all 0.3s ease;position:relative;overflow:hidden}
+.prof-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);border-radius:16px 16px 0 0;opacity:0;transition:opacity 0.3s ease}
+.prof-card:hover{box-shadow:0 12px 40px rgba(13,36,66,0.1);border-color:var(--blue-200);transform:translateY(-4px)}
+.prof-card:hover::after{opacity:1}
+.prof-icon{width:56px;height:56px;margin:0 auto 1.2rem;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--blue-50);color:var(--accent);font-size:1.5rem;font-weight:600;font-family:'Playfair Display',serif}
+.prof-card h4{font-size:1.05rem;font-weight:700;color:var(--text-dark);margin-bottom:0.3rem}
+.prof-card .role{font-size:0.78rem;color:var(--accent);font-weight:600;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:0.8rem;font-family:'Space Grotesk',sans-serif}
+.prof-card .disc{font-size:0.82rem;color:var(--gray-400);line-height:1.5}
+.prof-note{text-align:center;margin-top:2rem;font-size:0.85rem;color:var(--gray-400);font-style:italic}
+
+/* ========== PARA QUEM É ========== */
+.who-blue{background:var(--blue-950);padding:5rem 2rem;position:relative;overflow:hidden}
+.who-blue::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(30,136,229,0.07) 0%,transparent 50%);pointer-events:none}
+.who-blue-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.who-blue-heading{text-align:center;margin-bottom:2.5rem}
+.who-blue-heading h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:700;color:var(--white);line-height:1.2;margin-bottom:0.6rem}
+.who-blue-heading h2 em{color:var(--gold-light);font-style:italic}
+.who-blue-heading p{color:var(--blue-200);font-size:0.95rem}
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-bottom:2.5rem}
+.who-item{display:flex;align-items:center;gap:0.9rem;padding:1.1rem 1.3rem;background:rgba(255,255,255,0.03);border:1px solid rgba(123,168,230,0.1);border-radius:12px;transition:all 0.3s ease}
+.who-item:hover{background:rgba(255,255,255,0.06);border-color:rgba(123,168,230,0.25);transform:translateY(-2px)}
+.who-icon{width:34px;height:34px;flex-shrink:0;border-radius:8px;background:rgba(30,136,229,0.12);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.who-icon svg{width:18px;height:18px}
+.who-item span{font-size:0.9rem;color:var(--blue-100);font-weight:500}
+.who-prereq{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.who-prereq-card{text-align:center;padding:1.5rem 2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(123,168,230,0.15);border-radius:12px;max-width:320px;flex:1;min-width:260px;transition:all 0.3s ease}
+.who-prereq-card:hover{background:rgba(255,255,255,0.06);border-color:rgba(123,168,230,0.3)}
+.who-prereq-card h4{font-size:1rem;font-weight:600;color:var(--white);margin-bottom:0.3rem}
+.who-prereq-card p{font-size:0.82rem;color:var(--blue-200);opacity:0.8}
+.who-prereq-sep{font-size:1rem;color:var(--gold);font-weight:600;align-self:center}
+
+/* ========== INVESTIMENTO / CTA ========== */
+.invest-section{background:var(--blue-900);padding:5rem 2rem;position:relative;overflow:hidden}
+.invest-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(30,136,229,0.1) 0%,transparent 60%);pointer-events:none}
+.invest-inner{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.invest-inner h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--white);line-height:1.15;margin-bottom:0.5rem}
+.invest-inner h2 em{color:var(--gold-light);font-style:italic}
+.invest-subtitle{font-size:1rem;color:var(--blue-200);margin-bottom:2.5rem}
+.invest-badge{display:inline-block;font-family:'Space Grotesk',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);padding:0.4rem 1.2rem;border:1px solid var(--gold);border-radius:100px;margin-bottom:1.5rem;background:rgba(212,160,23,0.08)}
+.invest-price-row{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;align-items:stretch;margin-bottom:2.5rem}
+.invest-price-card{background:var(--white);border-radius:16px;padding:2rem 2.5rem;text-align:center;min-width:240px;flex:1;max-width:300px;box-shadow:0 8px 30px rgba(0,0,0,0.2);position:relative;overflow:hidden;transition:all 0.3s ease}
+.invest-price-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,0.25)}
+.invest-price-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);border-radius:16px 16px 0 0}
+.invest-price-card.highlight{border:2px solid var(--gold)}
+.invest-price-card.highlight::before{background:var(--gold)}
+.invest-price-card .plan{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-400);margin-bottom:0.8rem}
+.invest-price-card .price{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--text-dark);margin-bottom:0.3rem}
+.invest-price-card .price-note{font-size:0.8rem;color:var(--gray-400);margin-bottom:0.5rem}
+.invest-price-card .price-sub{font-size:0.82rem;color:var(--accent);font-weight:600}
+.invest-cta-text{font-size:1.15rem;color:var(--white);font-weight:600;margin-bottom:2rem}
+.invest-contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;margin-bottom:2.5rem}
+.invest-contact{display:flex;align-items:center;gap:0.6rem;font-size:0.88rem;color:var(--blue-100);text-decoration:none;transition:color 0.3s ease}
+.invest-contact:hover{color:var(--accent-light)}
+.invest-contact .icon{width:20px;height:20px;color:var(--accent-light);display:flex;align-items:center;justify-content:center}
+.invest-contact .icon svg{width:18px;height:18px}
+.invest-btn{display:inline-flex;align-items:center;gap:0.7rem;font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;letter-spacing:0.06em;color:var(--white);text-decoration:none;padding:1.2rem 3rem;background:var(--accent);border-radius:100px;transition:all 0.35s ease;box-shadow:0 0 30px var(--accent-glow);margin-bottom:3rem}
+.invest-btn:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(30,136,229,0.35);background:#1976d2}
+.invest-btn svg{width:18px;height:18px}
+.invest-closing{text-align:center;padding:2rem 1rem;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(123,168,230,0.1);max-width:600px;margin:0 auto}
+.invest-closing p{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;color:var(--white);line-height:1.5;font-style:italic}
+.invest-closing p em{color:var(--accent-light);font-style:italic}
+
+/* ========== FOOTER ========== */
+.footer{background:var(--blue-950);padding:2rem 2rem;text-align:center;border-top:1px solid rgba(123,168,230,0.08)}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:0.5rem}
+.footer-logo span{color:var(--accent-light);font-weight:400}
+.footer p{font-size:0.75rem;color:var(--gray-400);margin-bottom:0.3rem}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;margin-top:0.8rem}
+.footer-links a{font-size:0.75rem;color:var(--gray-400);text-decoration:none;transition:color 0.3s ease}
+.footer-links a:hover{color:var(--accent-light)}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:768px){
+  .hero{padding:3rem 1.5rem}
+  .hero-violao-graphic{display:none}
+  .hero-waves{display:none}
+  .info-bar-inner{gap:1rem 1.5rem}
+  .info-divider{display:none}
+  .section{padding:3rem 1.5rem}
+  .estrutura-grid{grid-template-columns:repeat(2,1fr)}
+  .invest-price-row{flex-direction:column;align-items:center}
+  .prof-grid{grid-template-columns:1fr}
+  .who-grid{grid-template-columns:1fr}
+  .why-list{grid-template-columns:1fr}
+  .invest-contacts{flex-direction:column;align-items:center}
+}
+@media(max-width:480px){
+  .estrutura-grid{grid-template-columns:1fr}
+  .dev-cards{grid-template-columns:1fr}
+  .who-prereq{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <div class="hero-violao-graphic">
+    <div class="strings">
+      <div class="string"></div>
+      <div class="string"></div>
+      <div class="string"></div>
+      <div class="string"></div>
+      <div class="string"></div>
+      <div class="string"></div>
+    </div>
+    <div class="frets">
+      <div class="fret"></div>
+      <div class="fret"></div>
+      <div class="fret"></div>
+      <div class="fret"></div>
+      <div class="fret"></div>
+      <div class="fret"></div>
+      <div class="fret"></div>
+      <div class="fret"></div>
+      <div class="fret"></div>
+      <div class="fret"></div>
+      <div class="fret"></div>
+      <div class="fret"></div>
+    </div>
+    <div class="nut"></div>
+    <div class="dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot double"><span></span><span></span></div>
+      <div class="dot"></div>
+      <div class="dot double"><span></span><span></span></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+  <div class="hero-waves">
+    <svg viewBox="0 0 600 300" preserveAspectRatio="none">
+      <path d="M0,150 Q100,50 200,150 T400,150 T600,150" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+      <path d="M0,180 Q100,80 200,180 T400,180 T600,180" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+      <path d="M0,210 Q100,110 200,210 T400,210 T600,210" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+      <path d="M0,240 Q100,140 200,240 T400,240 T600,240" fill="none" stroke="currentColor" stroke-width="1" opacity="0.2"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-label">
+      <span class="dot"></span>
+      Pós-Graduação em Violão Popular
+    </div>
+    <h1>
+      Pós-Graduação em Violão Popular
+      <span>Transforme seu domínio do violão em técnica, criatividade e performance.</span>
+    </h1>
+    <p class="hero-subtitle">Uma formação completa para músicos que desejam aprofundar seus conhecimentos e desenvolver uma atuação mais versátil, criativa e profissional na música popular.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">EAD</span>
+      <span class="hero-tag">Aulas ao vivo</span>
+      <span class="hero-tag">Aulas disponíveis</span>
+      <span class="hero-tag">Formação acadêmica</span>
+    </div>
+    <p class="hero-genres">O curso trabalha diferentes gêneros, incluindo <strong>MPB, Samba, Bossa Nova, Jazz, Blues, Rock e Pop</strong>.</p>
+    <a href="#investimento" class="hero-cta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+      Quero me especializar
+    </a>
+  </div>
+</section>
+
+<!-- ========== INFO BAR ========== -->
+<div class="info-bar">
+  <div class="info-bar-inner">
+    <div class="info-item">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
+      <span>360h • EAD</span>
+    </div>
+    <div class="info-divider"></div>
+    <div class="info-item">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+      <span>Aulas ao vivo + disponíveis</span>
+    </div>
+    <div class="info-divider"></div>
+    <div class="info-item">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
+      <span>TCC + Horas complementares</span>
+    </div>
+    <div class="info-divider"></div>
+    <div class="info-item">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+      <span>Início imediato</span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== O QUE VOCÊ VAI DESENVOLVER ========== -->
+<section class="section" id="desenvolver">
+  <div class="section-heading">
+    <h2>O que você vai desenvolver</h2>
+    <div class="section-accent"></div>
+  </div>
+  <div class="dev-cards">
+    <div class="dev-card">
+      <div class="dev-card-icon">🎼</div>
+      <h3>Harmonia</h3>
+      <p>Campo harmônico, acordes, progressões e harmonia funcional.</p>
+    </div>
+    <div class="dev-card">
+      <div class="dev-card-icon">🎸</div>
+      <h3>Técnica</h3>
+      <p>Acordes, dedilhados, ritmos e recursos de acompanhamento.</p>
+    </div>
+    <div class="dev-card">
+      <div class="dev-card-icon">🎷</div>
+      <h3>Improvisação</h3>
+      <p>Modos gregos, escalas e desenvolvimento de solos.</p>
+    </div>
+    <div class="dev-card">
+      <div class="dev-card-icon">🎶</div>
+      <h3>Performance</h3>
+      <p>Atuação como violonista solo e acompanhador.</p>
+    </div>
+    <div class="dev-card">
+      <div class="dev-card-icon">✍️</div>
+      <h3>Criatividade</h3>
+      <p>Arranjos, interpretação e desenvolvimento de ideias musicais.</p>
+    </div>
+  </div>
+  <p class="dev-card-note">Esses conteúdos estão diretamente relacionados às <a href="#disciplinas">disciplinas práticas e teóricas</a> do curso.</p>
+</section>
+
+<!-- ========== FAIXA DE ESTILOS ========== -->
+<section class="genres-strip" id="estilos">
+  <div class="genres-strip-inner">
+    <h2>Uma formação. Vários estilos.</h2>
+    <div class="genres-list">
+      <span class="genre-tag">MPB</span>
+      <span class="genre-tag">Samba</span>
+      <span class="genre-tag">Bossa Nova</span>
+      <span class="genre-tag">Jazz</span>
+      <span class="genre-tag">Blues</span>
+      <span class="genre-tag">Rock</span>
+      <span class="genre-tag">Pop</span>
+    </div>
+    <p>Aprenda a transitar por diferentes linguagens musicais.</p>
+    <p class="sub">O programa combina teoria, prática, workshops e projetos musicais para estimular criatividade e desenvolvimento artístico.</p>
+  </div>
+</section>
+
+<!-- ========== POR QUE FAZER ========== -->
+<section class="section" id="porque">
+  <div class="section-heading">
+    <h2>Por que fazer esta formação?</h2>
+    <p>Mais do que tocar violão. É desenvolver uma linguagem musical.</p>
+    <div class="section-accent"></div>
+  </div>
+  <div class="why-content">
+    <div class="why-main">
+      <p>Com a formação, o aluno poderá aprofundar conhecimentos para:</p>
+    </div>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <span>Tocar como solista</span>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <span>Acompanhar outros músicos</span>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <span>Criar arranjos</span>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <span>Desenvolver improvisação</span>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <span>Explorar diferentes estilos</span>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <span>Criar e desenvolver suas próprias ideias musicais</span>
+      </div>
+    </div>
+    <div class="why-closing">
+      <p>A proposta do curso é justamente preparar o aluno para uma atuação mais versátil e criativa na música popular.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ESTRUTURA ========== -->
+<section class="section" id="estrutura">
+  <div class="section-heading">
+    <h2>Estrutura</h2>
+    <div class="section-accent"></div>
+  </div>
+  <div class="estrutura-grid">
+    <div class="estrutura-item">
+      <div class="estrutura-num">🎓</div>
+      <h4>Pós-Graduação</h4>
+      <p>Formação acadêmica</p>
+    </div>
+    <div class="estrutura-item">
+      <div class="estrutura-num">💻</div>
+      <h4>EAD</h4>
+      <p>Estude com flexibilidade</p>
+    </div>
+    <div class="estrutura-item">
+      <div class="estrutura-num">🎥</div>
+      <h4>Aulas ao vivo</h4>
+      <p>Interação com professores</p>
+    </div>
+    <div class="estrutura-item">
+      <div class="estrutura-num">▶️</div>
+      <h4>Aulas disponíveis</h4>
+      <p>Conteúdo para acompanhar no seu ritmo</p>
+    </div>
+    <div class="estrutura-item">
+      <div class="estrutura-num">📚</div>
+      <h4>TCC + Horas Complementares</h4>
+      <p>Formação completa</p>
+    </div>
+  </div>
+  <p class="estrutura-footer">O curso possui aulas já disponíveis, aulas ao vivo, horas complementares, produção de artigo e acesso ao <strong>Portal do Aluno</strong>.</p>
+</section>
+
+<!-- ========== CORPO DOCENTE ========== -->
+<section class="section" id="docentes">
+  <div class="section-heading">
+    <h2>Corpo Docente</h2>
+    <div class="section-accent"></div>
+  </div>
+  <div class="prof-grid">
+    <div class="prof-card">
+      <div class="prof-icon">HP</div>
+      <h4>Prof. Esp. Huitlan Plácido</h4>
+      <div class="role">Linguagem Musical • Rítmica</div>
+      <div class="disc">Módulos 1 e 3</div>
+    </div>
+    <div class="prof-card">
+      <div class="prof-icon">AC</div>
+      <h4>Prof. Esp. Ábner Calil</h4>
+      <div class="role">História da Canção Brasileira</div>
+      <div class="disc">Módulo 2</div>
+    </div>
+    <div class="prof-card">
+      <div class="prof-icon">TU</div>
+      <h4>Prof. Ms. Thiago Ueda</h4>
+      <div class="role">Arranjo • Modos e Escalas</div>
+      <div class="disc">Módulos 4 e 6</div>
+    </div>
+    <div class="prof-card">
+      <div class="prof-icon">AF</div>
+      <h4>Prof. Dr. Alexandre Frietz</h4>
+      <div class="role">Campo Harmônico</div>
+      <div class="disc">Módulo 5</div>
+    </div>
+    <div class="prof-card">
+      <div class="prof-icon">GL</div>
+      <h4>Prof. Dr. Guilherme Lamas</h4>
+      <div class="role">Práticas de Violão • Bossa Nova • MPB • Jazz • Ornamentos</div>
+      <div class="disc">Módulos 8, 9, 10 e 11</div>
+    </div>
+    <div class="prof-card">
+      <div class="prof-icon">FS</div>
+      <h4>Prof. Dr. Felipe Salles</h4>
+      <div class="role">Metodologia da Pesquisa</div>
+      <div class="disc">Módulo 7</div>
+    </div>
+    <div class="prof-card">
+      <div class="prof-icon">AN</div>
+      <h4>Profa. Esp. Alpha Nascimento</h4>
+      <div class="role">Projeto Final — TCC</div>
+      <div class="disc">Módulo 12</div>
+    </div>
+  </div>
+  <p class="prof-note">Docentes e disciplinas conforme o cronograma acadêmico.</p>
+</section>
+
+<!-- ========== PARA QUEM É ========== -->
+<section class="who-blue" id="paraquem">
+  <div class="who-blue-inner">
+    <div class="who-blue-heading">
+      <h2>Para quem é? <em>Para quem quer levar o violão mais a sério.</em></h2>
+    </div>
+    <div class="who-grid">
+      <div class="who-item">
+        <div class="who-icon">🎸</div>
+        <span>Violonistas</span>
+      </div>
+      <div class="who-item">
+        <div class="who-icon">🎤</div>
+        <span>Músicos profissionais</span>
+      </div>
+      <div class="who-item">
+        <div class="who-icon">🎓</div>
+        <span>Professores de música</span>
+      </div>
+      <div class="who-item">
+        <div class="who-icon">🎼</div>
+        <span>Compositores</span>
+      </div>
+      <div class="who-item">
+        <div class="who-icon">🎹</div>
+        <span>Arranjadores</span>
+      </div>
+      <div class="who-item">
+        <div class="who-icon">🥁</div>
+        <span>Músicos de bandas</span>
+      </div>
+      <div class="who-item">
+        <div class="who-icon">🎵</div>
+        <span>Instrumentistas que querem aprimorar sua técnica</span>
+      </div>
+      <div class="who-item">
+        <div class="who-icon">✨</div>
+        <span>Pessoas que desejam aprofundar sua formação musical</span>
+      </div>
+    </div>
+    <div class="who-prereq">
+      <div class="who-prereq-card">
+        <h4>Graduação em qualquer área</h4>
+        <p>Pode ingressar na Pós-Graduação</p>
+      </div>
+      <div class="who-prereq-sep">ou</div>
+      <div class="who-prereq-card">
+        <h4>Sem graduação</h4>
+        <p>Possibilidade de cursar como Extensão</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INVESTIMENTO + CTA ========== -->
+<section class="invest-section" id="investimento">
+  <div class="invest-inner">
+    <h2>Sua próxima fase musical <em>começa aqui.</em></h2>
+    <p class="invest-subtitle">Pós-Graduação em Violão Popular</p>
+    <div class="invest-badge">Condição especial de matrícula</div>
+    <div class="invest-price-row">
+      <div class="invest-price-card">
+        <div class="plan">Parcelado</div>
+        <div class="price">1 + 12x R$ 305</div>
+        <div class="price-note">Taxa de matrícula + mensalidades</div>
+        <div class="price-sub">Total: R$ 3.660,00</div>
+      </div>
+      <div class="invest-price-card highlight">
+        <div class="plan">À vista</div>
+        <div class="price">R$ 2.500,00</div>
+        <div class="price-note">Economize R$ 1.160,00</div>
+        <div class="price-sub">Condição especial</div>
+      </div>
+    </div>
+    <p class="invest-cta-text">Início imediato — Fale com nossa equipe e garanta sua vaga</p>
+    <div class="invest-contacts">
+      <a href="https://wa.me/5513997222323" class="invest-contact" target="_blank">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.8 4.2 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.2-7.8 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
+        <span>WhatsApp</span>
+      </a>
+      <a href="https://instagram.com/instituto__alpha" class="invest-contact" target="_blank">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></div>
+        <span>@instituto__alpha</span>
+      </a>
+      <a href="mailto:polo.alpha@fetes.edu.br" class="invest-contact">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+        <span>polo.alpha@fetes.edu.br</span>
+      </a>
+      <a href="https://www.fetes.edu.br" class="invest-contact" target="_blank">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
+        <span>www.fetes.edu.br</span>
+      </a>
+    </div>
+    <a href="https://wa.me/5513997222323" class="invest-btn" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.8 4.2 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.2-7.8 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+      Fale com a gente agora
+    </a>
+    <div class="invest-closing">
+      <p>"Não aprenda apenas a tocar. <em>Desenvolva sua própria linguagem musical.</em>"</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">FETES <span>/ Polo Alpha</span></div>
+    <p>Pós-Graduação em Violão Popular</p>
+    <p class="footer-links">
+      <a href="https://www.fetes.edu.br" target="_blank">fetes.edu.br</a>
+      <a href="https://instagram.com/instituto__alpha" target="_blank">@instituto__alpha</a>
+      <a href="mailto:polo.alpha@fetes.edu.br">polo.alpha@fetes.edu.br</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
